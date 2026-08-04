@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Reaja" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">@color/reaja_bg</item>
+        <item name="android:navigationBarColor">@color/reaja_bg</item>
+        <item name="android:windowBackground">@color/reaja_bg</item>
+        <item name="android:colorPrimary">@color/reaja_accent</item>
+    </style>
+</resources>

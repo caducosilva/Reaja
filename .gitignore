@@ -1,0 +1,56 @@
+# Gradle / Android
+*.iml
+.gradle/
+.kotlin/
+**/build/
+/captures/
+.externalNativeBuild/
+.cxx/
+local.properties
+
+# IDE
+.idea/
+.vscode/
+.cursor/
+*.swp
+
+# Assinatura / segredos
+*.jks
+*.keystore
+keystore.properties
+*.pem
+*.key
+.env
+.env.*
+*credentials*
+*secret*
+*token*.json
+
+# APK / pacotes
+*.apk
+*.ap_
+*.aab
+*.apks
+
+# Logs e dumps de depuracao
+*.log
+device-logcat.txt
+logcat*.txt
+
+# Screenshots / UI dump / videos de teste na raiz do projeto
+/*.png
+/*.xml
+/*.mp4
+/*.mkv
+/*.webm
+debug-*.png
+debug-*.xml
+
+# SO
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Misc
+*.orig
+*~
