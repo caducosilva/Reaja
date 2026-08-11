@@ -1,56 +1,33 @@
-# Gradle / Android
-*.iml
-.gradle/
-.kotlin/
-**/build/
-/captures/
-.externalNativeBuild/
-.cxx/
-local.properties
-
-# IDE
-.idea/
-.vscode/
-.cursor/
-*.swp
-
-# Assinatura / segredos
-*.jks
-*.keystore
-keystore.properties
-*.pem
-*.key
-.env
-.env.*
-*credentials*
-*secret*
+# Credenciais e sessões — NUNCA versionar
+*.env
+.env*
+credentials*.json
 *token*.json
+*api*key*.json
+cookies/
+*.cookies
+cookies.txt
+*-profile/
 
-# APK / pacotes
-*.apk
-*.ap_
-*.aab
-*.apks
+# Dados pessoais
+*.db
+*.sqlite*
+config.json
+logs/
 
-# Logs e dumps de depuracao
-*.log
-device-logcat.txt
-logcat*.txt
+# Python / Node / Flutter / Android
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+node_modules/
+dist/
+.next/
+.idea/
+.gradle/
+build/
 
-# Screenshots / UI dump / videos de teste na raiz do projeto
-/*.png
-/*.xml
-/*.mp4
-/*.mkv
-/*.webm
-debug-*.png
-debug-*.xml
-
-# SO
-.DS_Store
+# Sistema
+desktop.ini
 Thumbs.db
-Desktop.ini
-
-# Misc
-*.orig
-*~
+.DS_Store
