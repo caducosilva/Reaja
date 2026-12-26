@@ -56,7 +56,7 @@ data class ReactionUiState(
     val errorMessage: String? = null,
     val endingCountdownMs: Long? = null,
     val finished: Boolean = false,
-    val micLabel: String = "Mic do celular",
+    val micLabel: String = "Microfone do celular",
     val micExternal: Boolean = false,
     val micMuted: Boolean = false,
     val zoomRatio: Float = 1f,
@@ -146,7 +146,7 @@ class ReactionViewModel(application: Application) : AndroidViewModel(application
                 override fun onPlayerError(error: androidx.media3.common.PlaybackException) {
                     _uiState.update {
                         it.copy(
-                            errorMessage = "Erro ao carregar video: ${error.errorCodeName}. Escolha outro video."
+                            errorMessage = "Erro ao carregar vídeo: ${error.errorCodeName}. Escolha outro vídeo."
                         )
                     }
                 }
@@ -185,7 +185,9 @@ class ReactionViewModel(application: Application) : AndroidViewModel(application
         _uiState.update { it.copy(cameraReady = false) }
         try {
             val context = getApplication<Application>()
-            ProcessCameraProvider.getInstance(context).get().unbindAll()
+            // Só espera se a câmera já iniciou: get() antes disso trava a tela.
+            val provider = ProcessCameraProvider.getInstance(context)
+            if (provider.isDone) provider.get().unbindAll()
         } catch (_: Exception) {
         }
     }
@@ -198,7 +200,7 @@ class ReactionViewModel(application: Application) : AndroidViewModel(application
         val cfg = config
         if (cfg == null) {
             cameraBinding = false
-            _uiState.update { it.copy(errorMessage = "Sessao sem video. Volte e escolha de novo.") }
+            _uiState.update { it.copy(errorMessage = "Sessão sem vídeo. Volte e escolha de novo.") }
             return
         }
         val context = getApplication<Application>()
@@ -266,7 +268,7 @@ class ReactionViewModel(application: Application) : AndroidViewModel(application
                     _uiState.update {
                         it.copy(
                             cameraReady = false,
-                            errorMessage = "Falha ao abrir camera. Toque em Tentar de novo."
+                            errorMessage = "Falha ao abrir câmera. Toque em Tentar de novo."
                         )
                     }
                 }
@@ -577,7 +579,7 @@ class ReactionViewModel(application: Application) : AndroidViewModel(application
         } catch (e: Exception) {
             val msg = when {
                 e.message?.contains("Asset", ignoreCase = true) == true ->
-                    "Erro ao montar o video (asset). Escolha o video de novo e tente outra vez."
+                    "Erro ao montar o vídeo (asset). Escolha o vídeo de novo e tente outra vez."
                 else -> e.message ?: "Falha ao exportar vídeo"
             }
             _uiState.update {

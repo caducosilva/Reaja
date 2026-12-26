@@ -18,9 +18,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
-private val Accent = Color(0xFF3DDC97)
-private val TextPrimary = Color(0xFFF2F5F8)
-private val TextMuted = Color(0xFF8B97A8)
+private val Accent = Color(0xFFF87171)
+private val TextPrimary = Color(0xFFF6F2EF)
+private val TextMuted = Color(0xFFABA4AE)
 
 @Composable
 fun UpdateDialog(
@@ -36,7 +36,7 @@ fun UpdateDialog(
         onDismissRequest = { if (!downloading) onDismiss() },
         title = {
             Text(
-                text = "Nova versao $versionName",
+                text = "Nova versão $versionName",
                 color = TextPrimary,
                 fontWeight = FontWeight.Bold
             )
@@ -44,7 +44,7 @@ fun UpdateDialog(
         text = {
             Column {
                 Text(
-                    text = notes.ifBlank { "Ha uma atualizacao disponivel no GitHub." },
+                    text = notes.ifBlank { "Há uma atualização disponível no GitHub." },
                     color = TextMuted,
                     fontSize = 14.sp,
                     lineHeight = 20.sp
@@ -61,7 +61,7 @@ fun UpdateDialog(
                 }
                 errorMessage?.let {
                     Spacer(modifier = Modifier.height(12.dp))
-                    Text(it, color = Color(0xFFFF5C5C), fontSize = 13.sp)
+                    Text(it, color = Color(0xFFFF6B62), fontSize = 13.sp)
                 }
             }
         },
@@ -72,7 +72,7 @@ fun UpdateDialog(
                 shape = RoundedCornerShape(12.dp),
                 colors = ButtonDefaults.buttonColors(
                     containerColor = Accent,
-                    contentColor = Color(0xFF062015)
+                    contentColor = Color(0xFF0C0A0E)
                 )
             ) {
                 Text(if (errorMessage != null) "Tentar de novo" else "Atualizar", fontWeight = FontWeight.Bold)
@@ -83,6 +83,6 @@ fun UpdateDialog(
                 Text("Depois", color = TextMuted)
             }
         },
-        containerColor = Color(0xFF151B24)
+        containerColor = Color(0xFF1D1A20)
     )
 }

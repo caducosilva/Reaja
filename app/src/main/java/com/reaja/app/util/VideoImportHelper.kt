@@ -19,7 +19,7 @@ object VideoImportHelper {
 
         val out = File(dir, "source_${System.currentTimeMillis()}.mp4")
         val input = context.contentResolver.openInputStream(sourceUri)
-            ?: error("Nao foi possivel abrir o video selecionado.")
+            ?: error("Não foi possível abrir o vídeo selecionado.")
 
         input.use { inp ->
             out.outputStream().use { outStream ->
@@ -28,7 +28,7 @@ object VideoImportHelper {
         }
 
         if (!out.exists() || out.length() < 1024L) {
-            error("Falha ao importar o video (arquivo invalido ou muito pequeno).")
+            error("Falha ao importar o vídeo (arquivo inválido ou muito pequeno).")
         }
 
         Uri.fromFile(out)

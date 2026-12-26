@@ -1,4 +1,4 @@
-﻿package com.reaja.app.ui
+package com.reaja.app.ui
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -29,18 +29,20 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.reaja.app.R
 
-private val Bg = Color(0xFF0B0F14)
-private val Surface = Color(0xFF151B24)
-private val Accent = Color(0xFF3DDC97)
-private val TextPrimary = Color(0xFFF2F5F8)
-private val TextMuted = Color(0xFF8B97A8)
+private val Bg = Color(0xFF121014)
+private val Surface = Color(0xFF1D1A20)
+private val Accent = Color(0xFFF87171)
+private val TextPrimary = Color(0xFFF6F2EF)
+private val TextMuted = Color(0xFFABA4AE)
 
 @Composable
 fun HomeScreen(
@@ -50,11 +52,7 @@ fun HomeScreen(
     Box(
         modifier = Modifier
             .fillMaxSize()
-            .background(
-                Brush.verticalGradient(
-                    listOf(Color(0xFF0B0F14), Color(0xFF12201A), Color(0xFF0B0F14))
-                )
-            )
+            .background(Bg)
             .windowInsetsPadding(WindowInsets.safeDrawing)
             .padding(24.dp)
     ) {
@@ -66,14 +64,14 @@ fun HomeScreen(
                 Spacer(Modifier.height(48.dp))
                 Text(
                     text = "Reaja",
-                    color = Accent,
-                    fontSize = 48.sp,
-                    fontWeight = FontWeight.Bold,
-                    letterSpacing = (-1).sp
+                    color = TextPrimary,
+                    fontFamily = FontFamily(Font(R.font.titulo)),
+                    fontSize = 44.sp,
+                    fontWeight = FontWeight.Bold
                 )
                 Spacer(modifier = Modifier.height(12.dp))
                 Text(
-                    text = "Grave sua reação enquanto assiste um vídeo do seu celular.",
+                    text = "Grave sua reação enquanto assiste a um vídeo do seu celular.",
                     color = TextMuted,
                     fontSize = 17.sp,
                     lineHeight = 24.sp
@@ -94,10 +92,10 @@ fun HomeScreen(
                     fontWeight = FontWeight.SemiBold,
                     fontSize = 16.sp
                 )
-                StepLine("1", "Escolha o vídeo que vai reagir")
+                StepLine("1", "Escolha o vídeo")
                 StepLine("2", "Comece na câmera e toque em Alternar")
-                StepLine("3", "Volte pra câmera nos momentos fortes")
-                StepLine("4", "No fim, o app grava mais 3s da sua cara")
+                StepLine("3", "Volte para a câmera nos momentos fortes")
+                StepLine("4", "No fim, são gravados mais 3 segundos seus")
             }
 
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -106,10 +104,10 @@ fun HomeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(56.dp),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(28.dp),
                     colors = ButtonDefaults.buttonColors(
                         containerColor = Accent,
-                        contentColor = Color(0xFF062015)
+                        contentColor = Color(0xFF0C0A0E)
                     )
                 ) {
                     Icon(Icons.Default.Videocam, contentDescription = null)
@@ -122,7 +120,7 @@ fun HomeScreen(
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(52.dp),
-                    shape = RoundedCornerShape(16.dp),
+                    shape = RoundedCornerShape(28.dp),
                     colors = ButtonDefaults.outlinedButtonColors(contentColor = Accent)
                 ) {
                     Icon(Icons.Default.Favorite, contentDescription = null, tint = Accent)
@@ -193,8 +191,8 @@ fun CameraPickScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(54.dp),
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Color(0xFF062015))
+            shape = RoundedCornerShape(28.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Color(0xFF0C0A0E))
         ) {
             Text("Câmera frontal", fontWeight = FontWeight.Bold)
         }
@@ -204,7 +202,7 @@ fun CameraPickScreen(
             modifier = Modifier
                 .fillMaxWidth()
                 .height(54.dp),
-            shape = RoundedCornerShape(14.dp),
+            shape = RoundedCornerShape(28.dp),
             colors = ButtonDefaults.outlinedButtonColors(contentColor = TextPrimary)
         ) {
             Text("Câmera traseira")
@@ -232,7 +230,7 @@ fun DonateScreen(pixKey: String, onCopied: () -> Unit, onBack: () -> Unit) {
         Text("Apoie o Reaja", color = TextPrimary, fontSize = 28.sp, fontWeight = FontWeight.Bold)
         Spacer(Modifier.height(8.dp))
         Text(
-            "Se o app te ajudou, manda um Pix. Qualquer valor ajuda a manter o projeto.",
+            "Se o app ajudou, mande um Pix. Qualquer valor ajuda a manter o projeto.",
             color = TextMuted,
             lineHeight = 22.sp
         )
@@ -257,8 +255,8 @@ fun DonateScreen(pixKey: String, onCopied: () -> Unit, onBack: () -> Unit) {
             modifier = Modifier
                 .fillMaxWidth()
                 .height(52.dp),
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Color(0xFF062015))
+            shape = RoundedCornerShape(28.dp),
+            colors = ButtonDefaults.buttonColors(containerColor = Accent, contentColor = Color(0xFF0C0A0E))
         ) {
             Text("Copiar chave Pix", fontWeight = FontWeight.Bold)
         }
@@ -266,7 +264,7 @@ fun DonateScreen(pixKey: String, onCopied: () -> Unit, onBack: () -> Unit) {
         OutlinedButton(
             onClick = onBack,
             modifier = Modifier.fillMaxWidth(),
-            shape = RoundedCornerShape(14.dp)
+            shape = RoundedCornerShape(28.dp)
         ) {
             Text("Voltar", color = TextPrimary)
         }

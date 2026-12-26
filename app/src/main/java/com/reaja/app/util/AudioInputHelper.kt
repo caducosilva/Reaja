@@ -25,7 +25,7 @@ object AudioInputHelper {
                 isExternal = true
             )
         } else {
-            MicInfo(label = "Mic do celular", isExternal = false)
+            MicInfo(label = "Microfone do celular", isExternal = false)
         }
     }
 
@@ -58,7 +58,7 @@ object AudioInputHelper {
                 } catch (_: Exception) {
                 }
             }
-            MicInfo(label = "Mic do celular", isExternal = false)
+            MicInfo(label = "Microfone do celular", isExternal = false)
         }
     }
 

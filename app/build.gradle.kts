@@ -13,8 +13,8 @@ android {
         minSdk = 26
         targetSdk = 35
         // Ao publicar release no GitHub, aumente versionCode e versionName juntos.
-        versionCode = 10000
-        versionName = "1.0.0"
+        versionCode = 10100
+        versionName = "1.1.0"
         buildConfigField("String", "GITHUB_OWNER", "\"caducosilva\"")
         buildConfigField("String", "GITHUB_REPO", "\"Reaja\"")
     }

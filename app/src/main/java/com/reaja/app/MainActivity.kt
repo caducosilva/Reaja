@@ -1,4 +1,4 @@
-﻿package com.reaja.app
+package com.reaja.app
 
 import android.Manifest
 import android.content.Intent
@@ -11,6 +11,7 @@ import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.compose.setContent
+import androidx.activity.SystemBarStyle
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
@@ -22,6 +23,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.darkColorScheme
+import com.reaja.app.ui.TipografiaReaja
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
@@ -71,15 +73,20 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        // O app é sempre escuro, então os ícones do sistema ficam sempre claros.
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        )
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         setContent {
             MaterialTheme(
                 colorScheme = darkColorScheme(
-                    primary = Color(0xFF3DDC97),
-                    background = Color(0xFF0B0F14),
-                    surface = Color(0xFF151B24)
-                )
+                    primary = Color(0xFFF87171),
+                    background = Color(0xFF121014),
+                    surface = Color(0xFF1D1A20)
+                ),
+                typography = TipografiaReaja
             ) {
                 Surface(modifier = Modifier.fillMaxSize()) {
                     ReajaApp(
@@ -169,7 +176,7 @@ private fun ReajaApp(
             } catch (e: Exception) {
                 Toast.makeText(
                     context,
-                    e.message ?: "Falha ao importar o video",
+                    e.message ?: "Falha ao importar o vídeo",
                     Toast.LENGTH_LONG
                 ).show()
             } finally {
@@ -308,15 +315,15 @@ private fun ReajaApp(
             Box(
                 modifier = Modifier
                     .fillMaxSize()
-                    .background(Color(0xE60B0F14)),
+                    .background(Color(0xE6121014)),
                 contentAlignment = Alignment.Center
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    CircularProgressIndicator(color = Color(0xFF3DDC97))
+                    CircularProgressIndicator(color = Color(0xFFF87171))
                     Spacer(modifier = Modifier.height(16.dp))
                     Text(
-                        text = "Importando video...",
-                        color = Color(0xFFF2F5F8),
+                        text = "Importando vídeo...",
+                        color = Color(0xFFF6F2EF),
                         fontSize = 16.sp
                     )
                 }
@@ -378,7 +385,7 @@ private suspend fun downloadAndInstall(
         val file = ApkInstaller.downloadApk(context, release.apkDownloadUrl) { setProgress(it) }
         ApkInstaller.installApk(context, file)
     } catch (e: Exception) {
-        setError(e.message ?: "Falha ao baixar atualizacao")
+        setError(e.message ?: "Falha ao baixar atualização")
     } finally {
         setDownloading(false)
     }

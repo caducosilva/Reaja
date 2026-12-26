@@ -45,7 +45,7 @@ class ReactionExporter(private val context: Context) {
         require(valid.isNotEmpty()) { "Nenhum segmento válido para exportar." }
 
         // Tudo preenche o quadro 9:16 (corta laterais/topo se precisar).
-        // Evita o efeito de "video la no fundo" com barras enormes.
+        // Evita o efeito de "video lá no fundo" com barras enormes.
         val fillPresentation = Presentation.createForWidthAndHeight(
             AppConstants.EXPORT_WIDTH,
             AppConstants.EXPORT_HEIGHT,

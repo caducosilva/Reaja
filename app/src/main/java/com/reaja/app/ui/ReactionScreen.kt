@@ -1,4 +1,4 @@
-﻿package com.reaja.app.ui
+package com.reaja.app.ui
 
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -69,10 +69,10 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.camera.view.PreviewView
 
-private val Accent = Color(0xFF3DDC97)
-private val Danger = Color(0xFFFF5C5C)
-private val TextPrimary = Color(0xFFF2F5F8)
-private val TextMuted = Color(0xFF8B97A8)
+private val Accent = Color(0xFFF87171)
+private val Danger = Color(0xFFFF6B62)
+private val TextPrimary = Color(0xFFF6F2EF)
+private val TextMuted = Color(0xFFABA4AE)
 
 @Composable
 fun ReactionScreen(
@@ -213,7 +213,7 @@ fun ReactionScreen(
 
                 if (state.mode == CaptureMode.CAMERA && !state.isExporting && !state.finished) {
                     Text(
-                        text = "Pinça pra dar zoom",
+                        text = "Use dois dedos para aproximar",
                         color = TextMuted,
                         fontSize = 12.sp
                     )
@@ -264,12 +264,12 @@ fun ReactionScreen(
                             },
                             colors = ButtonDefaults.buttonColors(
                                 containerColor = Accent,
-                                contentColor = Color(0xFF062015)
+                                contentColor = Color(0xFF0C0A0E)
                             ),
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier.fillMaxWidth()
                         ) {
-                            Text("Voltar ao inicio", fontWeight = FontWeight.Bold)
+                            Text("Voltar ao início", fontWeight = FontWeight.Bold)
                         }
                     }
                 }
@@ -291,7 +291,7 @@ fun ReactionScreen(
                         if (!state.isRecording && state.errorMessage == null) {
                             Text(
                                 if (state.cameraReady) {
-                                    "Toque em Gravar para começar pela câmera.\nDepois use Alternar pra ir ao vídeo e voltar."
+                                    "Toque em Gravar para começar pela câmera.\nDepois use Alternar para ir ao vídeo e voltar."
                                 } else {
                                     "Preparando câmera..."
                                 },
@@ -345,7 +345,7 @@ fun ReactionScreen(
                                 shape = RoundedCornerShape(16.dp),
                                 colors = ButtonDefaults.buttonColors(
                                     containerColor = Accent,
-                                    contentColor = Color(0xFF062015),
+                                    contentColor = Color(0xFF0C0A0E),
                                     disabledContainerColor = Accent.copy(alpha = 0.4f)
                                 )
                             ) {
@@ -370,9 +370,9 @@ fun ReactionScreen(
                                     .height(48.dp),
                                 shape = RoundedCornerShape(14.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = Color(0xFF2A3340),
+                                    containerColor = Color(0xFF2A262E),
                                     contentColor = TextPrimary,
-                                    disabledContainerColor = Color(0xFF2A3340).copy(alpha = 0.4f)
+                                    disabledContainerColor = Color(0xFF2A262E).copy(alpha = 0.4f)
                                 )
                             ) {
                                 Icon(
@@ -395,9 +395,9 @@ fun ReactionScreen(
                                     .height(52.dp),
                                 shape = RoundedCornerShape(14.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = Color(0xFF2A3340),
+                                    containerColor = Color(0xFF2A262E),
                                     contentColor = TextPrimary,
-                                    disabledContainerColor = Color(0xFF2A3340).copy(alpha = 0.4f)
+                                    disabledContainerColor = Color(0xFF2A262E).copy(alpha = 0.4f)
                                 )
                             ) {
                                 Icon(
@@ -563,7 +563,7 @@ private fun CenterCard(content: @Composable () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(20.dp))
-            .background(Color(0xF2151B24))
+            .background(Color(0xF21D1A20))
             .padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         content = { content() }

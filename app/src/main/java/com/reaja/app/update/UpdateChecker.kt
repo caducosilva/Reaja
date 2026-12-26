@@ -58,7 +58,7 @@ object UpdateChecker {
             "Atualizacoes do Reaja",
             NotificationManager.IMPORTANCE_DEFAULT
         ).apply {
-            description = "Avisos quando sai uma versao nova no GitHub"
+            description = "Avisos quando sai uma versão nova no GitHub"
         }
         manager.createNotificationChannel(channel)
     }
@@ -82,11 +82,11 @@ object UpdateChecker {
 
         val notification = NotificationCompat.Builder(context, CHANNEL_ID)
             .setSmallIcon(R.drawable.ic_stat_reaja)
-            .setContentTitle("Nova versao do Reaja: ${release.versionName}")
+            .setContentTitle("Nova versão do Reaja: ${release.versionName}")
             .setContentText("Toque para atualizar")
             .setStyle(
                 NotificationCompat.BigTextStyle().bigText(
-                    release.body.ifBlank { "Ha uma atualizacao disponivel." }
+                    release.body.ifBlank { "Há uma atualização disponível." }
                 )
             )
             .setPriority(NotificationCompat.PRIORITY_DEFAULT)
